@@ -80,28 +80,28 @@ Then add the following section to your main `README.md`:
 ## Screenshots
 
 ### Homepage
-![Homepage](assets/screenshots/01-homepage-hero.jpg)
+![Homepage](01-homepage-hero.jpg)
 
 ### How It Works
-![How It Works](assets/screenshots/02-how-it-works.jpg)
+![How It Works](02-how-it-works.jpg)
 
 ### Developers and Homepage CTA
-![Developers and CTA](assets/screenshots/03-developers-and-homepage-cta.jpg)
+![Developers and CTA](03-developers-and-homepage-cta.jpg)
 
 ### Student Dashboard
-![Student Dashboard](assets/screenshots/04-student-dashboard.jpg)
+![Student Dashboard](04-student-dashboard.jpg)
 
 ### Student Request Form
-![Student Request Form](assets/screenshots/05-student-request-form.jpg)
+![Student Request Form](05-student-request-form.jpg)
 
 ### Faculty Dashboard
-![Faculty Dashboard](assets/screenshots/06-faculty-dashboard.jpg)
+![Faculty Dashboard](06-faculty-dashboard.jpg)
 
 ### Admin Dashboard
-![Admin Dashboard](assets/screenshots/07-admin-dashboard.jpg)
+![Admin Dashboard](07-admin-dashboard.jpg)
 
 ### Faculty Letter Editor and Preview
-![Faculty Letter Editor](assets/screenshots/08-faculty-letter-editor-preview.jpg)
+![Faculty Letter Editor](08-faculty-letter-editor-preview.jpg)
 ```
 
 **Important:** These images were taken from the earlier localhost-build screenshot document, not freshly captured from the current live deployment. Review them against the current website before publishing. Replace any image that no longer matches the live version, and make sure all visible names, email addresses, IDs, and request details are dummy data or safely redacted before making the repository public.
