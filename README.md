@@ -7,6 +7,14 @@ A web-based platform developed to simplify and manage the recommendation letter 
 
 The system provides a centralized platform connecting students, faculty members, and administrators for managing recommendation letter requests.
 
+## Live Demo
+
+**Live Website:** https://recommendationportal.freepage.cc/
+
+**Project Type:** University Management System
+
+**Institution:** East Delta University
+
 ## Key Features
 
 - Student Registration and Login
@@ -57,10 +65,6 @@ The system provides a centralized platform connecting students, faculty members,
 6. Configure the database connection using your own local credentials.
 7. Start Apache and MySQL.
 8. Open the project through localhost.
-
-## Screenshots
-
-Project screenshots will be added here.
 
 ## Developer
 
