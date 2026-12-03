@@ -1,0 +1,29 @@
+# Private database configuration
+/config/database.php
+/config/*.local.php
+.env
+.env.*
+!.env.example
+
+# User uploads and private documents
+/uploads/*
+!/uploads/.gitkeep
+
+# Local database backups
+*.sql
+*.sql.gz
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies
+/node_modules/
+/vendor/

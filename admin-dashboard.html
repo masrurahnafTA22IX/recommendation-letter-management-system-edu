@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><head>
+<script>
+(function () {
+  try {
+    var theme = localStorage.getItem('edul_theme_last') || localStorage.getItem('edul_theme_guest') || 'light';
+    theme = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.setAttribute('data-bs-theme', theme);
+    document.documentElement.style.colorScheme = theme;
+  } catch (error) {
+    document.documentElement.setAttribute('data-theme', 'light');
+    document.documentElement.setAttribute('data-bs-theme', 'light');
+  }
+})();
+</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Admin Dashboard | Recommendation Letter Portal</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"><link href="assets/css/style.css" rel="stylesheet"></head>
+<body data-page="admin-dashboard"><nav class="navbar site-navbar dashboard-navbar"><div class="container-fluid px-lg-4"><a class="navbar-brand brand-lockup" href="index.html"><span class="brand-mark"><i class="bi bi-mortarboard-fill"></i></span><span><strong>EAST DELTA</strong><small>UNIVERSITY · LETTER PORTAL</small></span></a><div class="d-flex align-items-center gap-3"><span class="user-role-label d-none d-sm-inline">ADMINISTRATION</span><div class="dropdown"><button class="btn profile-menu dropdown-toggle" data-bs-toggle="dropdown"><span class="profile-chip" data-user-initials>AD</span><span class="d-none d-md-inline" data-user-name>Administrator</span></button><ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="admin-dashboard.html">Dashboard</a></li><li><hr class="dropdown-divider"></li><li><button class="dropdown-item" data-logout>Sign out</button></li></ul></div></div></div></nav>
+<main class="dashboard-wrap"><div class="container-fluid px-lg-4 py-4"><div class="page-heading-row"><div><span class="eyebrow">ADMINISTRATION</span><h1 class="page-title">System overview</h1><p class="text-muted mb-0">Monitor users and recommendation-letter requests.</p></div><span class="admin-tag"><i class="bi bi-shield-check"></i> Admin access</span></div>
+<div id="adminDashboardAlert" class="alert d-none" role="alert"></div>
+<div class="row g-3 mt-2"><div class="col-sm-6 col-xl-3"><div class="metric-card"><span class="metric-icon metric-blue"><i class="bi bi-people"></i></span><div><small>Total users</small><h3 id="adminUsers">0</h3></div></div></div><div class="col-sm-6 col-xl-3"><div class="metric-card"><span class="metric-icon metric-purple"><i class="bi bi-mortarboard"></i></span><div><small>Students</small><h3 id="adminStudents">0</h3></div></div></div><div class="col-sm-6 col-xl-3"><div class="metric-card"><span class="metric-icon metric-amber"><i class="bi bi-hourglass-split"></i></span><div><small>Pending requests</small><h3 id="adminPending">0</h3></div></div></div><div class="col-sm-6 col-xl-3"><div class="metric-card"><span class="metric-icon metric-green"><i class="bi bi-file-earmark-check"></i></span><div><small>Letters drafted</small><h3 id="adminDrafted">0</h3></div></div></div></div>
+<div class="row g-4 mt-1"><div class="col-xl-8"><section class="panel-card"><div class="panel-heading"><div><h5>All recommendation requests</h5><p>System-wide request activity.</p></div><span class="small text-muted">Live from MySQL database</span></div><div class="table-responsive"><table class="table align-middle data-table"><thead><tr><th>Student</th><th>Faculty</th><th>Purpose</th><th>Submitted</th><th>Status</th><th></th></tr></thead><tbody id="adminRequestsTable"><tr><td colspan="6" class="text-center text-muted py-4">Loading requests…</td></tr></tbody></table></div></section></div><div class="col-xl-4"><section class="panel-card h-100"><div class="panel-heading"><div><h5>User directory</h5><p>Registered portal accounts.</p></div></div><div id="adminUsersList" class="user-directory"></div></section></div></div>
+<section class="panel-card mt-4" id="facultyApplicationsPanel">
+  <div class="panel-heading flex-wrap"><div><h5>Faculty applications</h5><p>New faculty accounts remain inactive until an administrator approves them.</p></div><span class="status-badge status-pending" id="pendingFacultyCount">0 pending</span></div>
+  <div class="table-responsive"><table class="table align-middle data-table"><thead><tr><th>Faculty member</th><th>Email</th><th>Department</th><th>Designation</th><th>Applied</th><th>Decision</th></tr></thead><tbody id="pendingFacultyTable"><tr><td colspan="6" class="text-center text-muted py-4">Loading faculty applications…</td></tr></tbody></table></div>
+</section>
+
+<section class="panel-card mt-4" id="userManagementPanel">
+  <div class="panel-heading flex-wrap">
+    <div><h5>User management</h5><p>Manage student, faculty and administrator accounts stored in MySQL.</p></div>
+    <button class="btn btn-primary" id="addUserBtn" type="button"><i class="bi bi-person-plus me-2"></i>Add new user</button>
+  </div>
+  <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+    <div class="input-group user-search"><span class="input-group-text bg-white"><i class="bi bi-search"></i></span><input class="form-control" id="userSearch" type="search" placeholder="Search by name or email..."></div>
+    <div class="btn-group user-filter-group" role="group" aria-label="Filter users">
+      <button class="btn btn-outline-primary active" type="button" data-user-filter="all">All users</button>
+      <button class="btn btn-outline-primary" type="button" data-user-filter="student">Students</button>
+      <button class="btn btn-outline-primary" type="button" data-user-filter="faculty">Faculty</button>
+      <button class="btn btn-outline-primary" type="button" data-user-filter="admin">Administrators</button>
+    </div>
+  </div>
+  <div class="table-responsive"><table class="table align-middle data-table user-management-table">
+    <thead><tr><th>User name</th><th>Email</th><th>Student ID</th><th>Department</th><th>Role</th><th>Account status</th><th>Actions</th></tr></thead>
+    <tbody id="adminUsersTable"><tr><td colspan="7" class="text-center text-muted py-4">Loading users...</td></tr></tbody>
+  </table></div>
+</section>
+
+<div class="modal fade" id="userFormModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content border-0 rounded-4">
+    <form id="userForm">
+      <div class="modal-header"><div><h5 class="modal-title" id="userModalTitle">Add new user</h5><p class="small text-muted mb-0">Create or update a portal account.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body"><div id="userFormAlert" class="alert d-none" role="alert"></div><input type="hidden" id="userId">
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label" for="userName">Full name *</label><input class="form-control" id="userName" required maxlength="150"></div>
+          <div class="col-md-6"><label class="form-label" for="userEmail">Email *</label><input class="form-control" id="userEmail" type="email" required maxlength="190"></div>
+          <div class="col-md-6"><label class="form-label" for="userRole">Role *</label><select class="form-select" id="userRole" required><option value="student">Student</option><option value="faculty">Faculty</option><option value="admin">Administrator</option></select></div>
+          <div class="col-md-6" id="userStudentIdWrap"><label class="form-label" for="userStudentId">Student ID *</label><input class="form-control" id="userStudentId" maxlength="60"></div>
+          <div class="col-md-6"><label class="form-label" for="userDepartment">Department *</label><input class="form-control" id="userDepartment" required maxlength="150"></div>
+          <div class="col-md-6" id="userDesignationWrap"><label class="form-label" for="userDesignation">Designation</label><input class="form-control" id="userDesignation" maxlength="120" placeholder="e.g. Associate Professor"></div>
+          <div class="col-12"><label class="form-label" for="userPassword">Temporary password <span id="passwordRequiredLabel">*</span></label><input class="form-control" id="userPassword" type="password" minlength="8" autocomplete="new-password"><div class="form-text" id="passwordHelp">At least 8 characters. Share it securely with the new user.</div></div>
+        </div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-light border" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary" id="saveUserBtn">Save user</button></div>
+    </form>
+  </div></div>
+</div>
+
+<section class="panel-card mt-4" id="developerManagementPanel">
+  <div class="panel-heading flex-wrap"><div><h5>Developer team management</h5><p>These database-backed profiles appear in the public “Meet our developers” section.</p></div><button class="btn btn-primary" id="addDeveloperBtn" type="button"><i class="bi bi-person-plus me-2"></i>Add developer</button></div>
+  <div class="table-responsive"><table class="table align-middle data-table developer-admin-table"><thead><tr><th>Photo</th><th>Name</th><th>Student ID</th><th>Project role</th><th>Order</th><th>Visibility</th><th>Actions</th></tr></thead><tbody id="adminDevelopersTable"><tr><td colspan="7" class="text-center text-muted py-4">Loading developer profiles…</td></tr></tbody></table></div>
+</section>
+
+<div class="modal fade" id="developerFormModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content border-0 rounded-4"><form id="developerForm" enctype="multipart/form-data">
+  <div class="modal-header"><div><h5 class="modal-title" id="developerModalTitle">Add developer</h5><p class="small text-muted mb-0">Changes are saved to the MySQL database and reflected on the public page.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+  <div class="modal-body"><div id="developerFormAlert" class="alert d-none" role="alert"></div><input type="hidden" id="developerId"><div class="row g-3">
+    <div class="col-md-6"><label class="form-label" for="developerName">Full name *</label><input class="form-control" id="developerName" maxlength="150" required></div>
+    <div class="col-md-6"><label class="form-label" for="developerStudentId">Student ID (optional)</label><input class="form-control" id="developerStudentId" maxlength="60"></div>
+    <div class="col-12"><label class="form-label" for="developerRole">Project role *</label><textarea class="form-control" id="developerRole" rows="2" maxlength="255" required></textarea><div class="form-text">Use a bullet separator (•) between roles.</div></div>
+    <div class="col-md-6"><label class="form-label" for="developerPhoto">Profile photo <span id="developerPhotoRequired">*</span></label><input class="form-control" id="developerPhoto" type="file" accept=".jpg,.jpeg,.png,.webp"><div class="form-text">JPG, PNG or WEBP · Maximum 5 MB. Leave blank when keeping the existing photo.</div></div>
+    <div class="col-md-3"><label class="form-label" for="developerOrder">Display order *</label><input class="form-control" id="developerOrder" type="number" min="1" max="100" value="1" required></div>
+    <div class="col-md-3"><label class="form-label" for="developerActive">Visibility *</label><select class="form-select" id="developerActive"><option value="1">Visible</option><option value="0">Hidden</option></select></div>
+  </div></div>
+  <div class="modal-footer"><button type="button" class="btn btn-light border" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary" id="saveDeveloperBtn">Save developer</button></div>
+</form></div></div></div>
+
+<div class="notice-strip mt-4"><i class="bi bi-exclamation-triangle-fill"></i><span>Administrator actions are checked by the PHP backend. Keep administrator credentials private.</span></div></div></main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="assets/js/app.js"></script></body></html>

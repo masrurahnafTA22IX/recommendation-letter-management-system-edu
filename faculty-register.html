@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>
+(function () {
+  try {
+    var theme = localStorage.getItem('edul_theme_last') || localStorage.getItem('edul_theme_guest') || 'light';
+    theme = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.setAttribute('data-bs-theme', theme);
+    document.documentElement.style.colorScheme = theme;
+  } catch (error) {
+    document.documentElement.setAttribute('data-theme', 'light');
+    document.documentElement.setAttribute('data-bs-theme', 'light');
+  }
+})();
+</script>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Faculty Registration | Recommendation Letter Portal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body data-page="faculty-register" class="auth-page">
+  <nav class="navbar site-navbar"><div class="container"><a class="navbar-brand brand-lockup" href="index.html"><span class="brand-mark"><i class="bi bi-mortarboard-fill"></i></span><span><strong>EAST DELTA</strong><small>UNIVERSITY · LETTER PORTAL</small></span></a><a href="login.html" class="back-link">Already registered? <strong>Sign in</strong></a></div></nav>
+  <main class="container auth-container"><div class="row g-0 auth-shell">
+    <div class="col-lg-5 auth-aside"><span class="eyebrow text-white-50">FACULTY ONBOARDING</span><h1>Join the faculty <span>workspace.</span></h1><p>Submit your details for administrator review. Your account becomes active only after approval.</p><div class="auth-aside-bottom"><i class="bi bi-shield-check"></i><span>Faculty access is reviewed and approved by the portal administrator.</span></div></div>
+    <div class="col-lg-7 auth-main"><div class="auth-form-wrap"><div class="mb-4"><span class="eyebrow">REQUEST FACULTY ACCESS</span><h2 class="mt-2">Faculty registration</h2><p class="text-muted">Use your official details. All fields are required.</p></div>
+      <div id="facultyRegisterAlert" class="alert d-none" role="alert"></div>
+      <form id="facultyRegisterForm" novalidate><div class="row g-3">
+        <div class="col-12"><label class="form-label" for="facultyRegName">Full name *</label><input class="form-control" id="facultyRegName" maxlength="150" required></div>
+        <div class="col-md-6"><label class="form-label" for="facultyRegDepartment">Department *</label><select class="form-select" id="facultyRegDepartment" required><option value="">Select department</option><option>Computer Science &amp; Engineering</option><option>Electrical &amp; Electronic Engineering</option><option>Business Administration</option><option>English</option><option>Law</option><option>Other</option></select></div>
+        <div class="col-md-6"><label class="form-label" for="facultyRegDesignation">Designation *</label><input class="form-control" id="facultyRegDesignation" maxlength="120" placeholder="e.g. Assistant Professor" required></div>
+        <div class="col-12"><label class="form-label" for="facultyRegEmail">Email address *</label><input class="form-control" id="facultyRegEmail" type="email" maxlength="190" required></div>
+        <div class="col-md-6"><label class="form-label" for="facultyRegPassword">Password *</label><input class="form-control" id="facultyRegPassword" type="password" minlength="8" required></div>
+        <div class="col-md-6"><label class="form-label" for="facultyRegConfirmPassword">Confirm password *</label><input class="form-control" id="facultyRegConfirmPassword" type="password" minlength="8" required></div>
+      </div>
+      <div class="form-check mt-4 mb-3"><input class="form-check-input" type="checkbox" id="facultyRegTerms" required><label class="form-check-label small text-muted" for="facultyRegTerms">I confirm that the information is accurate and understand that the administrator must approve my account.</label></div>
+      <button class="btn btn-primary btn-lg w-100" type="submit" id="facultyRegisterBtn">Submit for approval <i class="bi bi-arrow-right ms-2"></i></button></form>
+      <p class="text-center text-muted mt-4 mb-0">Student? <a href="register.html" class="fw-semibold">Create a student account</a></p>
+    </div></div>
+  </div></main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="assets/js/app.js"></script>
+</body></html>
