@@ -101,6 +101,3 @@ Location: Chattogram, Bangladesh
 
 ### Faculty Letter Editor and Preview
 ![Faculty Letter Editor](08-faculty-letter-editor-preview.jpg)
-
-
-**Important:** These images were taken from the earlier localhost-build screenshot document, not freshly captured from the current live deployment. Review them against the current website before publishing. Replace any image that no longer matches the live version, and make sure all visible names, email addresses, IDs, and request details are dummy data or safely redacted before making the repository public.
